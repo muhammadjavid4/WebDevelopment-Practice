@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choose File Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 700px; margin: auto; }
+    .preview { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .thumb { border: 1px solid #ddd; padding: 6px; border-radius: 6px; width: 150px; text-align:center; }
+    .thumb img { max-width: 100%; height: auto; display: block; margin-bottom: 6px; }
+    .info { font-size: 12px; color: #444; }
+    .error { color: #a00; margin-top: 8px; }
+    .controls { margin-top: 12px; }
+    button { padding: 8px 12px; border-radius: 6px; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Choose image file (preview + validation)</h2>
+
+  <!-- File input -->
+  <input id="fileInput" type="file"
+         accept="image/*"        <!-- allow only images -->
+         multiple                <!-- allow selecting multiple files -->
+  />
+
+  <div class="controls">
+    <button id="clearBtn" type="button">Clear selection</button>
+  </div>
+
+  <div id="error" class="error" role="alert" aria-live="polite"></div>
+
+  <!-- Preview area -->
+  <div id="preview" class="preview" aria-live="polite"></div>
+
+  <script>
+    const input = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+    const errorEl = document.getElementById('error');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // validation settings
+    const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB per file
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
+    input.addEventListener('change', () => {
+      preview.innerHTML = '';
+      errorEl.textContent = '';
+
+      const files = Array.from(input.files);
+      if (files.length === 0) return;
+
+      files.forEach(file => {
+        // validate type
+        if (!ALLOWED_TYPES.includes(file.type)) {
+          const txt = document.createElement('div');
+          txt.className = 'error';
+          txt.textContent = `${file.name} — unsupported file type (${file.type || 'unknown'})`;
+          preview.appendChild(txt);
+          return;
+        }
+
+        // validate size
+        if (file.size > MAX_FILE_SIZE) {
+          const txt = document.createElement('div');
+          txt.className = 'error';
+          txt.textContent = `${file.name} — file is too large (${(file.size/1024/1024).toFixed(2)} MB). Max ${MAX_FILE_SIZE/1024/1024} MB.`;
+          preview.appendChild(txt);
+          return;
+        }
+
+        // create thumbnail using FileReader
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const container = document.createElement('div');
+          container.className = 'thumb';
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.alt = file.name;
+          const info = document.createElement('div');
+          info.className = 'info';
+          info.textContent = `${file.name} — ${(file.size/1024).toFixed(0)} KB`;
+          container.appendChild(img);
+          container.appendChild(info);
+          preview.appendChild(container);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';          // clear the input
+      preview.innerHTML = '';    // clear previews
+      errorEl.textContent = '';
+    });
+  </script>
+</body>
+</html>

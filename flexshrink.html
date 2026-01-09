@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Shrink Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;            /* screen ke saath resize hoga */
+            background: lightgray;
+            padding: 10px;
+        }
+
+        .box {
+            flex: 0 1 300px;         /* grow 0, shrink 1, basis 300px */
+            margin: 5px;
+            background: tomato;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            padding: 30px 0;
+            border-radius: 8px;
+        }
+
+        .a { flex-shrink: 0; }      /* shrink nahi karega */
+        .b { flex-shrink: 1; }      /* normal shrink */
+        .c { flex-shrink: 2; }      /* sabse zyada shrink */
+    </style>
+</head>
+<body>
+
+    <h1>flex-shrink Demo</h1>
+    <p>Screen width kam karke dekh—A, B, C alag-alag tarah se shrink honge.</p>
+
+    <div class="container">
+        <div class="box a">A (0)</div>
+        <div class="box b">B (1)</div>
+        <div class="box c">C (2)</div>
+    </div>
+
+</body>
+</html>

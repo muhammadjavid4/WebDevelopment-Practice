@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grid Example</title>
+    <style>
+        .container{
+            display: grid;                      /* Grid activate */
+            grid-template-columns: 100px 100px 100px; /* 3 columns fix size */
+            grid-gap: 10px;                      /* gap between boxes */
+            justify-content: center;  
+            text-align: center;           /* grid ko center me laye */
+        }
+        .item{
+            display: flex;
+            width: auto;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+            background-color: skyblue;
+            border: 2px solid black;
+            text-align: center;
+            padding: 20px;
+            font-size: 30px;
+            font-weight: bold;
+            border-radius: 10px;    
+            box-shadow: 5px 5px 5px black;
+            transition: 0.3s;
+        }
+        .item:hover{
+            background-color: rgb(202, 28, 153);
+            color: white;
+            transform: scale(1.1);
+            cursor: pointer;
+            box-shadow: 10px 10px 10px grey;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="item">1</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+    <div class="item">4</div>
+    <div class="item">5</div>
+    <div class="item">6</div>
+</div>
+
+</body>
+</html>

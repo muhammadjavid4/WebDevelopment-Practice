@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ultraedit.com</title>
+<!-- Font Awesome link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body{
+    position: relative;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* Navbar container */
+.navb{
+    position: sticky;
+    top: 0;          /* ye important hai sticky ke liye */
+    z-index: 100;    /* upar rahe sab content ke */
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+    background-color:rgb(61, 84, 172);
+    padding: 10px 5%;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo img{
+    width: 12vw;
+    max-width: 150px;
+    height: auto;
+}
+
+/* Menu items */
+.menu{
+    display:flex;
+    gap: 35px;
+    flex-wrap: wrap; /* wrap on small screens */
+}
+.menu p{
+    font-family: serif;
+    color:rgb(255, 255, 255);
+    font-size: 23px;
+    cursor:pointer;
+}
+.hello{
+    margin-left: 7px;
+}
+
+/* Right side buttons */
+.javid{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap; /* wrap on small screens */
+}
+
+/* Download button */
+.download{
+    width: 180px;
+    height: 50px;
+    border: 2px solid black;
+    background-color: white;
+    color:rgb(0, 0, 0);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+.download:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+    color: rgb(255, 255, 255);
+}
+.download:active {
+    transform: scale(0.95);
+    background-color: #3431d5;
+}
+
+/* Language and search */
+.language, .search {
+    font-family: serif;
+    color: rgb(255, 255, 255);
+    font-size: 23px;
+    cursor: pointer;
+    white-space: nowrap; /* text wrap na ho */
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navb {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 5%;
+    }
+    .menu{
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+    .javid{
+        justify-content: center;
+        gap: 15px;
+    }
+    .download{
+        width: 150px;
+        height: 45px;
+        font-size: 16px;
+    }
+    .language, .search{
+        font-size: 18px;
+    }
+}
+.mains{
+    background-color:rgb(98, 123, 220);
+    width:100%;
+    height: 1000px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;  /* boxes ke liye column center */
+    padding: 20px 20px;         /* thoda spacing top-bottom */
+}
+.tag {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.box{
+    background-color: aliceblue;
+    width: 400px;
+    height:280px;
+    border-radius: 20px;
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+
+}
+.text1{
+    margin-top: 30px;
+    font-weight: 600;
+    
+}
+.play{
+    width: 100px;
+    height: 50px;
+    border: 2px solid black;
+    background-color: white;
+    color:rgb(0, 0, 0);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+}
+.down{
+    width: 100px;
+    height: 50px;
+    border: 2px solid black;
+    background-color: white;
+    color:rgb(0, 0, 0);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+</style>
+</head>
+<body>
+
+<nav class="navb">
+    <div class="logo">
+        <img src="https://www.ultraedit.com/wp-content/uploads/2023/01/Frame-1-2.png" alt="ultraeditlogo"/>
+    </div>
+    <div class="menu">
+        <p>Products <i class="fa-solid fa-caret-down hello"></i></p>
+        <p>Prices <i class="fa-solid fa-caret-down hello"></i></p>
+        <p>Resources <i class="fa-solid fa-caret-down hello"></i></p>
+        <p>Our Company <i class="fa-solid fa-caret-down hello"></i></p>
+    </div>
+    <span class="javid">
+        <div>
+            <button class="download"><i class="fas fa-download"></i> DOWNLOAD</button>
+        </div>
+        <div class="language">
+        <i class="fas fa-globe"></i> <p>English</p>
+        </div>
+        <div class="search">
+            <i class="fas fa-search"></i> <p>Search</p>
+        </div>
+    </span>
+</nav>
+
+<main>
+    <div class="mains">
+        <div class="tag">
+            <div class="box box1">
+                <p class="text1">Video1 Lorem ipsum dolor sit amet.</P>
+                <button class="play">Play</button>
+                <button class="down">Download</button>
+            </div>
+            <div class="box box2"></div>
+            <div class="box box3"></div>
+            <div class="box box4"></div>
+            <div class="box box5"></div>
+            <div class="box box6"></div>
+            <div class="box box7"></div>
+            <div class="box box8"></div>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

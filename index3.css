@@ -1,0 +1,42 @@
+body{
+    background-color: lightgrey;
+}
+
+h1{
+    color: blue;
+    text-align: center; 
+    background-color: rgb(255, 83, 83);
+}
+p{
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: green;
+    text-align: center;
+}
+button{
+    display: block;
+    margin: auto;
+    padding: 10px 20px;
+    font-size: 20px;
+    background-color: orange;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover{
+    background-color: yellow;
+}
+button:active{
+    background-color: red;
+    color:white;
+    transform: scale(0.98);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    
+}
+button:focus{
+    outline: none;
+}
+button:disabled{
+    background-color: grey;
+    cursor: not-allowed;
+}

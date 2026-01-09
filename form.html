@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body align="center">
+
+    <table align="center" bgcolor="skyblue" cellpadding="15">
+        <caption style="color:red; border: 35px; font-weight:bold; border: 15px; padding: 35px;" > LogIn Form </caption><br><br>
+        <tr>
+            <td>
+                <form>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" placeholder="username"/><br><br>
+
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="enter your password"/><br><br>
+
+                    <label for="gender">Gender</label>
+                    <input type="radio" id="male" name="gender" value="male" /> Male
+                    <input type="radio" id="female" name="gender" value="female" /> Female<br><br>
+
+                    <label for="city">City</label><br><br>
+                    <input type="checkbox" id="delhi" name="city" value="delhi" style="margin-right:20px;" /> Delhi
+                    <input type="checkbox" id="mumbai" name="city" value="mumbai" style="margin-right:20px;" /> Mumbai
+                    <input type="checkbox" id="chennai" name="city" value="chennai" style="margin-right:20px;" /> Chennai
+                    <input type="checkbox" id="kolkata" name="city" value="kolkata" style="margin-right:20px;" /> Kolkata
+                    <input type="checkbox" id="bangalore" name="city" value="bangalore" style="margin-right:20px;" style="background-color: brown;"/> Bangalore
+                    <br><br>
+                    <lebel for="cars">Choose a car:</lebel>
+                    <select name="dropdown" id="cars" value="choose">
+                        <option value="">--Select--</option>
+                        <option value="volvo"> Volvo</option>
+                        <option value="saab">Saab</option>
+                        <option value="mercedes">Mercedes</option>
+                        <option value="audi">Audi</option>
+                    </select><br><br>
+                    <label for="date">Select Date:</label>
+                    <input type="date" id="date" name="date" /><br><br>
+                    <input type="button" id="button" name="OK" value="OK" /><br><br>
+
+                    <!-- Submit button with custom colors -->
+                    <b><input type="submit" id="submit" name="submit" value="SUBMIT"
+                       style="background-color:green; color:white; padding:5px 15px; border-color:azure; ; border-radius:35px;" /></b>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

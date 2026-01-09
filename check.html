@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Grid Demo</title>
+  <style>
+    /* Page ka background & default settings */
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+
+    /* Grid container */
+    .grid {
+      display: grid;
+      /* 
+        auto-fit => jitne columns fit ho sakte hai utne banega
+        minmax(200px, 1fr) => har column ki min width 200px hogi
+        aur max me equal space (1fr) le lega
+      */
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px; /* columns/rows ke beech gap */
+    }
+
+    /* Grid ke andar ke boxes */
+    .grid div {
+      background: lightblue;
+      padding: 20px;
+      text-align: center;
+      font-size: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Responsive CSS Grid</h1>
+
+  <div class="grid">
+    <div>Box 1</div>
+    <div>Box 2</div>
+    <div>Box 3</div>
+    <div>Box 4</div>
+    <div>Box 5</div>
+    <div>Box 6</div>
+  </div>
+
+</body>
+</html>

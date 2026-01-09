@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navbar with Real Login/Signup</title>
+<style>
+    *{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    body{background:#F4F7FA; padding-top:80px;}
+    header{width:100%; position:fixed; top:0; left:0; z-index:1000; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+    nav{max-width:1200px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:0 20px; height:80px;}
+    .logo{display:flex; align-items:center; padding:5px 15px; border-radius:15px; background:linear-gradient(145deg,#fff,#e6e6e6); box-shadow:5px 5px 15px rgba(0,0,0,0.1); cursor:pointer; transition:all 0.3s;}
+    .logo img{height:40px; width:auto;}
+    .logo:hover{transform:scale(1.08); box-shadow:5px 5px 25px rgba(0,0,0,0.2);}
+    .menu{display:flex; align-items:center; gap:30px; list-style:none;}
+    .menu li{position:relative;}
+    .menu li span{cursor:pointer; font-weight:600; color:#141B34; padding:10px 15px; border-radius:12px; display:flex; align-items:center; gap:5px; transition:all 0.3s ease;}
+    .menu li span:hover{background:#007BFF; color:#fff;}
+    .menu li svg{transition:transform 0.3s ease;}
+    .menu li:hover svg{transform:rotate(180deg);}
+    .menu li img{height:28px; width:28px; border-radius:50%; cursor:pointer; transition:transform 0.3s;}
+    .menu li img:hover{transform:scale(1.2);}
+    .buttons{display:flex; gap:15px;}
+    .btn{padding:8px 20px; border-radius:25px; font-weight:600; cursor:pointer; transition:all 0.3s ease; border:none;}
+    .btn-login{background:transparent; color:#007BFF;}
+    .btn-login:hover{background:#007BFF; color:#fff;}
+    .btn-signup{background:#007BFF; color:#fff;}
+    .btn-signup:hover{background:#0056b3;}
+    .dropdown{position:absolute; top:50px; left:0; background:#fff; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15); padding:10px 0; display:none; flex-direction:column; min-width:150px; z-index:100;}
+    .dropdown li{padding:10px 20px; white-space:nowrap; cursor:pointer;}
+    .dropdown li:hover{background:#f2f2f2;}
+    .menu li:hover .dropdown{display:flex;}
+    @media screen and (max-width:900px){
+        nav{flex-direction:column; height:auto; padding:10px 20px;}
+        .menu{flex-direction:column; gap:15px; width:100%;}
+        .menu li span{width:100%; justify-content:center;}
+        .buttons{flex-direction:column; width:100%; gap:10px; margin-top:10px;}
+        .buttons .btn{width:100%;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+    <div class="logo">
+        <img src="https://www.ultraedit.com/wp-content/uploads/2023/01/Dark-logo.png" alt="Logo">
+    </div>
+    <ul class="menu">
+        <li>
+            <span>Products 
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 9L12 15L18 9" stroke="#141B34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <ul class="dropdown">
+                <li onclick="window.location.href='product1.html'">Product 1</li>
+                <li onclick="window.location.href='product2.html'">Product 2</li>
+                <li onclick="window.location.href='product3.html'">Product 3</li>
+            </ul>
+        </li>
+        <li><span onclick="window.location.href='pricing.html'">Pricing</span></li>
+        <li>
+            <span>Resources
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 9L12 15L18 9" stroke="#141B34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <ul class="dropdown">
+                <li onclick="window.location.href='resource1.html'">Resource 1</li>
+                <li onclick="window.location.href='resource2.html'">Resource 2</li>
+                <li onclick="window.location.href='resource3.html'">Resource 3</li>
+            </ul>
+        </li>
+        <li><span onclick="window.location.href='about.html'">About Us</span></li>
+        <li><img src="https://www.ultraedit.com/wp-content/themes/Divi_Child/img/Lang.png" alt="Language" id="langIcon"></li>
+    </ul>
+    <div class="buttons">
+        <button class="btn btn-login" onclick="window.location.href='login.html'">Login</button>
+        <button class="btn btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+    </div>
+</nav>
+</header>
+
+<script>
+    document.getElementById('langIcon').addEventListener('click',()=>{
+        const lang = prompt("Enter language (e.g. EN / ES / FR)","EN");
+        if(lang) alert("Language changed to "+lang.toUpperCase());
+    });
+</script>
+
+</body>
+</html>
